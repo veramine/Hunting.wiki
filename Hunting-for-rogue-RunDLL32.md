@@ -95,9 +95,9 @@ The process tree for that first rundll32.exe seems suspicious from top-to-bottom
 * upd.exe (PID 7336) was only seen once across all hosts, is not signed, and is detected by 34 AV engines
 * D_Box.exe (PID 1164) is running from Temp folder, was seen only on this one host, and is detected by 21 AV engines
 * The MIO.dll loaded by rundll32 (PID 3628) has been loaded twice - once from AppData\Local\Temp\hpFEA8.tmp and a second time from C:\Windows\Temp\winsap_update.  It is detected as malicious by six AV engines.  However, more importantly:
- -- It launches powershell.exe to download files from anonymous cloudfront URLs
- -- It creates and starts new scheduled tasks
- -- It passes in a url recently registered on GoDaddy as an ominous sounding "bindurl" parameter
+ 1. It launches powershell.exe to download files from anonymous cloudfront URLs
+ 2. It creates and starts new scheduled tasks
+ 3. It passes in a url recently registered on GoDaddy as an ominous sounding "bindurl" parameter
 
 Each of these individual processes and persistence mechanisms can be dealt with and remediated individually.  However, these discoveries also reveal attacker tactics.  We can use this single discovery to find more instances of similar attacker activity.  In this particular case, a command line search for "client.DownloadFile" revealed 23 additional likely-malicious Powershell processes not previously triaged:
 
