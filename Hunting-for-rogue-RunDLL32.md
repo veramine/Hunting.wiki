@@ -44,7 +44,7 @@ Next we switch from the process tree to the list of loaded modules and we see 44
 
 [[images/rundll-12.png]]
 
-Both those files stand out first by their location on the file system, the temp folder and the AppData folder.
+Both those files stand out first by their location on the file system, the temp folder and the AppData folder.  If we click on the link to the mdi064.dll file, we see that 43 AV engines flag it as suspicious and that it was loaded on only a single host:
 
 [[images/rundll-13.png]]
 
