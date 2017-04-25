@@ -106,3 +106,4 @@ Both the SSS.dll and the Berserker.dll end up being malicious and we use the CPK
 
 [[images/rundll-32.png]]
 
+The remaining rundll32.dll in the suspicious list ended up being mostly adware but the same pattern used earlier was effective in discovering other similar pieces of software on the network that were not explicitly launched by rundll32.exe.  This hunt exercise was fruitful and will result in new heuristic and machine learning algorithms for the Veramine detection engine.
