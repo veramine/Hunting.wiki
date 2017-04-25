@@ -64,8 +64,12 @@ If we go to VirusTotal for a second opinion, we see fairly low prevalence metric
 
 [[images/rundll-21.png]]
 
-As we move on to the next files in our list, we see the same pattern repeated on a different machine:
+As we move on to the next rundll32.exe processes in our list, we see the same pattern repeated on a different machine:
 
 [[images/rundll-24.png]]
 
 This particular exe (xatulole.exe) also claims to be "Google Update" signed by Google, Inc but this one had never been uploaded to VirusTotal at all.  Something seems fishy here, and more investigation is warranted.
+
+We are now halfway through the original list of 31 suspicious rundll32.exe commandlines.  Next up are these two:
+
+[[images/rundll-26.png]]
