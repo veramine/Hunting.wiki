@@ -73,3 +73,9 @@ This particular exe (xatulole.exe) also claims to be "Google Update" signed by G
 We are now halfway through the original list of 31 suspicious rundll32.exe commandlines.  Next up are these two:
 
 [[images/rundll-26.png]]
+
+The process tree for that first rundll32.exe seems like a train wreck from top-to-bottom:
+
+[[images/rundll-25.png]]
+
+Reviewing the process tree for that first entry 
