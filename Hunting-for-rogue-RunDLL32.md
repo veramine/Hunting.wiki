@@ -14,8 +14,11 @@ This eliminated significant numbers of processes very quickly.  The first exclud
 
 [[images/rundll-4.png]]
 
-At this point there were fewer instances of 
+At this point, most of the excluded commandlines eliminated only a few processes at a time.  The Veramine search interface also started to become a little bit unwieldy with so many excluded criteria.  After getting down under 1000 matches, we decided to review the remaining matches in Excel.  Every data table on the Veramine portal includes a small button to export the displayed results making it very easy to switch between analysis tools:
 
-[[imagesrundll-5.png]]
+[[images/rundll-6.png]]
 
-Early in the search, this eliminated lots of processes very quickly.  From 24,047 down to 
+Here's what the exported rows looked like in Excel:
+
+[[images/rundll-5.png]]
+
