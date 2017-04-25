@@ -6,7 +6,7 @@ The first step was to login to the Veramine portal for a customer with a few hun
 
 [[images/rundll-2.png]]
 
-24,047 processes is too many to review by hand even for a very dedicated analyst.  Instead, we can sort by command line and then review one process for each unique command line.  If that particular process loads only Microsoft-signed DLLs or signed binaries from trusted publishers, we can filter every process having the same command line out of the search results.  Here's how to do that on the Process Search page:
+24,047 processes is too many to review by hand even for a very dedicated analyst.  However, its clear from paging through a few hundred search results that many processes have the same command line.  So the next step is to review one process for each unique command line and decide if that particular command line is safe enough to ignore.  One criteria to use for this kind of trust decision is whether all loaded images are either Microsoft-signed DLL or binaries signed by a trusted publisher.  The first few processes loaded only Microsoft-signed binaries so we began filtering out unique command lines using the search GUI:
 
 [[images/rundll-3.png]]
 
