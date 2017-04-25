@@ -25,3 +25,7 @@ Here's what the exported rows looked like in Excel:
 With the Veramine portal open in the browser and the exported rows opened in Excel, the process to eliminate safe command lines in the Excel workbook sped up considerably.  This would have been the quicker way to do it from the start.  After just a few more minutes of selecting and deleting Excel rows, we were left with 31 rows that looked suspicious, most of which were DLLs loaded from user-writable folders.  This is a small enough number to go through every process in more detail:
 
 [[images/rundll-7.png]]
+
+We can start by looking at the rundll32.exe that involves mdi064.dll passing argument fjasdfn:
+
+[[images/rundll-8.png]]
