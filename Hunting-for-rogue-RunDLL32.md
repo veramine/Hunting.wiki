@@ -101,3 +101,8 @@ In a true Hunt operation, we would follow that rabbit trail with the 22 other ma
 In following the same pattern as before, we find that the WinSAP.dll is likely malicious (9/62 VT) but more importantly we find several other new binaries associated with this attacker set that we didn't know about before:
 
 [[images/rundll-31.png]]
+
+Both the SSS.dll and the Berserker.dll end up being malicious and we use the CPK.exe association to reveal yet another malicious process tree:
+
+[[images/rundll-32.png]]
+
