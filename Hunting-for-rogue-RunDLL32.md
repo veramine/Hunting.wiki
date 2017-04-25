@@ -48,7 +48,9 @@ Both those files stand out first by their location on the file system, the temp 
 
 [[images/rundll-13.png]]
 
-Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  This file was also only loaded on this single host but in this case it was loaded by many many different processes.  This one probably has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  For the purpose of this particular topic, though, we will move on to the next rundll32.exe in the list.
+Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  This file was also only loaded on this single host but in this case it was loaded by many many different processes.  This one probably has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  
+
+The next rundll32.exe in the list is the following:
 
 [[images/rundll-17.png]]
 
