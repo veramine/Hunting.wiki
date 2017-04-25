@@ -74,8 +74,15 @@ We are now halfway through the original list of 31 suspicious rundll32.exe comma
 
 [[images/rundll-26.png]]
 
-The process tree for that first rundll32.exe seems like a train wreck from top-to-bottom:
+The process tree for that first rundll32.exe seems suspicious from top-to-bottom:
 
 [[images/rundll-25.png]]
 
-Reviewing the process tree for that first entry 
+* UvConverter.exe (PID 1440) is running as a service, as LocalSystem, from AppData, and is detected by 40 AV engines
+* upd.exe (PID 7336) was only seen once across all hosts, is not signed, and is detected by 34 AV engines
+* D_Box.exe (PID 1164) is running from Temp folder, was seen only on this one host, and is detected by 21 AV engines
+* The MIO.dll loaded by rundll32 (PID 3628) has been loaded twice - once from AppData\Local\Temp\hpFEA8.tmp and a second time from C:\Windows\Temp\winsap_update.  It is detected as malicious by six AV engines.  However, more importantly:
+ -- It launches powershell.exe to download files from anonymous cloudfront URLs
+ -- It creates and starts new scheduled tasks
+ -- It passes in a url recently registered on GoDaddy as an ominous "bindurl" parameter
+
