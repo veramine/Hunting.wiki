@@ -70,6 +70,19 @@ Notice also that the samples uploaded to VirusTotal seem to have similarly rando
 
 [[images/rundll-34.png]]
 
+A quick look at that goopdate.dll unlocks the mystery:
+
+[[images/rundll-35.png]]
+
+It seems like this is the attack sequence:
+
+* Attacker creates a new randomly-generated Program files directory
+* Attacker places a randomly-named legitimate copy of GoogleUpdate.exe into this directory
+* Attacker places a malicious goopdate.dll into the same directory that executes intended functionality
+* Attacker triggers the execution of the randomly-named Google Update and it loads goopdate.dll from its directory
+
+This is a nice way to avoid any tools that evaluate the trustworthiness of a process by its process binary digital signature.
+
 We are now halfway through the original list of 31 suspicious rundll32.exe commandlines.  Next up are these two:
 
 [[images/rundll-26.png]]
