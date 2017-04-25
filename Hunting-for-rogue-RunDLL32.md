@@ -54,13 +54,11 @@ The next set of potentially interesting rundll32.exe processes in our list after
 
 [[images/rundll-33.png]]
 
-[[images/rundll-17.png]]
-
 In the portal Process Tree view, we can see the relation between these processes:
 
 [[images/rundll-16.png]]
 
-In this case, msiexec.exe launches a process whose name looks randomly-generated.  That process launches a copy of itself and that process launches a SysWOW64\rundll32.exe and that process launches a system32\rundll32.exe.  At first glance, those filenames sure do look suspicious.  And the parent process binary is flagged by a small number of AV engines as malicious.  Finally, it is always a little suspicious to see 32-bit processes on x64 version of Windows.  However, the parent process appears to be signed by Google, Inc despite its funny filename.  
+In this case, msiexec.exe launches a process whose name looks randomly-generated.  That process launches a copy of itself and that process launches a SysWOW64\rundll32.exe and that process launches a system32\rundll32.exe.  At first glance, those filenames sure do look suspicious.  And the parent process binary is flagged by a small number of AV engines as malicious.  Finally, it is always a little suspicious to see 32-bit processes on x64 version of Windows.  However, the curious thing about this process tree is that the parent process () parent process appears to be signed by Google, Inc despite its funny filename.  
 
 [[images/rundll-19.png]]
 
