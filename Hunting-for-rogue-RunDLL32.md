@@ -64,8 +64,6 @@ If we go to VirusTotal for a second opinion, we see fairly low prevalence metric
 
 [[images/rundll-21.png]]
 
-This sample deserve a more in-depth analysis, beyond the scope of this "Hunting" post.
+As we move on to the next files in our list, we see the same pattern repeated on a different machine:
 
-The next file in the list
-
-[[images/rundll-22.png]]
+[[images/rundll-23.png]]
