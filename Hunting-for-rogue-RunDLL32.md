@@ -60,3 +60,6 @@ In this case, msiexec.exe launches a process whose name looks randomly-generated
 
 [[images/rundll-19.png]]
 
+If we go to VirusTotal for a second opinion, we see fairly low prevalence metrics for a binary that claims to be published by Google.  This file has been uploaded to VirusTotal only once:
+
+[[images/rundll-20.png]]
