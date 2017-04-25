@@ -29,3 +29,7 @@ With the Veramine portal open in the browser and the exported rows opened in Exc
 We can start by looking at the rundll32.exe that involves mdi064.dll passing argument fjasdfn:
 
 [[images/rundll-8.png]]
+
+First we look at the process tree to see how it was launched:
+
+[[images/rundll-9.png]]
