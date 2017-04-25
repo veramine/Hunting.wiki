@@ -97,3 +97,7 @@ That first CloudFront DownloadFile was on a host not previously thought to have 
 In a true Hunt operation, we would follow that rabbit trail with the 22 other malicious Powershell processes.  For this hunt operation, we will return to the next rundll32.exe process:
 
 [[images/rundll-29.png]]
+
+In following the same pattern as before, we find that 
+
+[[images/rundll-31.png]]
