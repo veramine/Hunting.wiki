@@ -1,6 +1,4 @@
-After reviewing Veramine's detection gaps in the [[Mitre ATT&CK matrix|https://attack.mitre.org]] matrix, we decided to research the feasibility of adding stronger detection of rogue rundll32.exe processes.   
-
-The first step was to login to the Veramine portal for a customer with a few hundred hosts installed.  This customer has graciously [[given us permission|verify]] to "hunt" in their data.  We start by searching for all processes where the process binary was named rundll32.exe.
+After reviewing Veramine's detection gaps in the [[Mitre ATT&CK matrix|https://attack.mitre.org]] matrix, we decided to research the feasibility of adding stronger detection of rogue rundll32.exe processes.   The first step was to login to the Veramine portal for a customer with a few hundred hosts installed and search for all processes where the process binary was named rundll32.exe.
 
 [[images/rundll-1.png]]
 
