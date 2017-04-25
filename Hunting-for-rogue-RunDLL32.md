@@ -63,3 +63,9 @@ In this case, msiexec.exe launches a process whose name looks randomly-generated
 If we go to VirusTotal for a second opinion, we see fairly low prevalence metrics for a binary that claims to be published by Google.  This file has been uploaded to VirusTotal only once and has only been seen in the last week despite claiming to have be a version of GoogleUpdate from months and months ago:
 
 [[images/rundll-21.png]]
+
+This sample deserve a more in-depth analysis, beyond the scope of this "Hunting" post.
+
+The next file in the list
+
+[[images/rundll-22.png]]
