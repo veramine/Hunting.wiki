@@ -98,6 +98,6 @@ In a true Hunt operation, we would follow that rabbit trail with the 22 other ma
 
 [[images/rundll-29.png]]
 
-In following the same pattern as before, we find that 
+In following the same pattern as before, we find that the WinSAP.dll is likely malicious (9/62 VT) but more importantly we find several other new binaries associated with this attacker set that we didn't know about before:
 
 [[images/rundll-31.png]]
