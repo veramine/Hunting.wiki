@@ -34,7 +34,7 @@ First we look at the process tree to see how it was launched:
 
 [[images/rundll-9.png]]
 
-This particular rundll32.exe was launched by a user with parent process explorer.exe.  The blue [A] next to the process in this case means that the process is currently active at the moment. Just in case it ends up being interesting, we can very ask the sensor to upload a process memory dump to review later. (because, "why not?")
+This particular rundll32.exe was launched by a user with parent process explorer.exe.  The blue [A] next to the process in this case means that the process is currently active at the moment. Just in case it ends up being interesting, we can very easily ask the sensor to upload a process memory dump to review later. (because, "why not?")
 
 [[images/rundll-10.png]]
 
