@@ -62,15 +62,13 @@ In this case, msiexec.exe launches a process whose name looks randomly-generated
 
 [[images/rundll-19.png]]
 
-If we go to VirusTotal for a second opinion, we see fairly low prevalence metrics for a binary that claims to be published by Google.  This file has been uploaded to VirusTotal only once and has only been seen in the last week despite claiming to have be a version of GoogleUpdate from months and months ago:
+If we go to VirusTotal for a second opinion, we see fairly low prevalence metrics for a binary that claims to be published by Google.  This file has been uploaded to VirusTotal only once and has only been seen in the last week despite claiming to be a version of GoogleUpdate.exe from months and months ago:
 
 [[images/rundll-21.png]]
 
-As we move on to the next rundll32.exe processes in our list, we see the same pattern repeated on a different machine:
+Notice also that the samples uploaded to VirusTotal seem to have similarly random (but different) filenames.  On our customer network, the two rundll32.exe process trees have parent process names programfiles\Drerrertchitopy\xplvaght.exe and programfiles\Serhekreat\xatulole.exe.  VirusTotal reports having seen in the wild filenames aripgharisose\xatulole.exe and Lsitanafach/xatulole.exe. Something seems fishy so despite the Google, Inc legitimate authenticode certificate we look closer at this process and see this image load:
 
-[[images/rundll-24.png]]
-
-This particular exe (xatulole.exe) also claims to be "Google Update" signed by Google, Inc but this one had never been uploaded to VirusTotal at all.  Something seems fishy here, and more investigation is warranted.
+[[images/rundll-34.png]]
 
 We are now halfway through the original list of 31 suspicious rundll32.exe commandlines.  Next up are these two:
 
