@@ -10,4 +10,7 @@ The first step was to login to the Veramine portal for a customer with a few hun
 
 [[images/rundll-3.png]]
 
+This eliminated huge chunks of processes very quickly.  The first excluded command line dropped the search results from 24047 down to 23020.  The next dropped total processes to 20863.  And then down to 19923, then 17121, and so on.  Filtering out just 18 unique command lines dropped total down under 10,000 
+
+ just 18 unique processes
 Early in the search, this eliminated lots of processes very quickly.  From 24,047 down to 
