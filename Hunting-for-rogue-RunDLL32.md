@@ -47,3 +47,5 @@ Next we switch from the process tree to the list of loaded modules and we see 44
 Both those files stand out first by their location on the file system, the temp folder and the AppData folder.
 
 [[images/rundll-13.png]]
+
+The
