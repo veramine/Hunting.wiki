@@ -43,3 +43,7 @@ This particular rundll32.exe was launched by a user with parent process explorer
 Next we switch from the process tree to the list of loaded modules and we see 44 image loads that loaded Microsoft Signed files and three image loads of Unsigned binaries (two unique binaries):
 
 [[images/rundll-12.png]]
+
+Both those files stand out first by their location on the file system, the temp folder and the AppData folder.
+
+[[images/rundll-13.png]]
