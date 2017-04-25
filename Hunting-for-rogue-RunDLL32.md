@@ -74,14 +74,14 @@ A quick look at that goopdate.dll unlocks the mystery:
 
 [[images/rundll-35.png]]
 
-It seems like this is the attack sequence:
+It seems like the attack goes something like the following:
 
-* Attacker creates a new randomly-generated Program files directory
+* Attacker who already has privileged access creates a new randomly-generated Program files directory
 * Attacker places a randomly-named legitimate copy of GoogleUpdate.exe into this directory
-* Attacker places a malicious goopdate.dll into the same directory that executes intended functionality
+* Attacker places a malicious goopdate.dll into the same directory that executes their intended functionality
 * Attacker triggers the execution of the randomly-named Google Update and it loads goopdate.dll from its directory
 
-This is a nice way to avoid any tools that evaluate the trustworthiness of a process by its process binary digital signature.
+This is a nice example of attacker tradecraft where a privilege process can persist and bypass detection tools that evaluate the trustworthiness of a process by its process binary digital signature.  We can use the Veramine portal to pivot on this technique and find other instances of similar tradecraft.
 
 We are now halfway through the original list of 31 suspicious rundll32.exe commandlines.  Next up are these two:
 
