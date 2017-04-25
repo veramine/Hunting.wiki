@@ -10,9 +10,12 @@ The first step was to login to the Veramine portal for a customer with a few hun
 
 [[images/rundll-3.png]]
 
-This eliminated significant numbers of processes very quickly.  The first excluded command line dropped the search results from 24047 down to 23020.  The next filtered command line dropped total matches to 20863.  And then down to 19923, then 17121, and so on.  After reviewing and filtering out just 18 unique command lines, the total match count was below 10,000.  
+This eliminated significant numbers of processes very quickly.  The first excluded command line dropped the search results from 24047 down to 23020.  The next filtered command line dropped total matches to 20863.  And then down to 19923, then 17121, and so on.  After reviewing and filtering out just 18 unique command lines, the total match count was below 10,000.  After reviewing 45 unique processes, the number of matches was down to a manageable 1831:
 
 [[images/rundll-4.png]]
 
- just 18 unique processes
+At this point there were fewer instances of 
+
+[[imagesrundll-5.png]]
+
 Early in the search, this eliminated lots of processes very quickly.  From 24,047 down to 
