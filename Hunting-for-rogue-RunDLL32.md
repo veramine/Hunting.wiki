@@ -64,8 +64,25 @@ If we go to VirusTotal for a second opinion, we see fairly low prevalence metric
 
 [[images/rundll-21.png]]
 
-As we move on to the next files in our list, we see the same pattern repeated on a different machine:
+As we move on to the next rundll32.exe processes in our list, we see the same pattern repeated on a different machine:
 
 [[images/rundll-24.png]]
 
 This particular exe (xatulole.exe) also claims to be "Google Update" signed by Google, Inc but this one had never been uploaded to VirusTotal at all.  Something seems fishy here, and more investigation is warranted.
+
+We are now halfway through the original list of 31 suspicious rundll32.exe commandlines.  Next up are these two:
+
+[[images/rundll-26.png]]
+
+The process tree for that first rundll32.exe seems suspicious from top-to-bottom:
+
+[[images/rundll-25.png]]
+
+* UvConverter.exe (PID 1440) is running as a service, as LocalSystem, from AppData, and is detected by 40 AV engines
+* upd.exe (PID 7336) was only seen once across all hosts, is not signed, and is detected by 34 AV engines
+* D_Box.exe (PID 1164) is running from Temp folder, was seen only on this one host, and is detected by 21 AV engines
+* The MIO.dll loaded by rundll32 (PID 3628) has been loaded twice - once from AppData\Local\Temp\hpFEA8.tmp and a second time from C:\Windows\Temp\winsap_update.  It is detected as malicious by six AV engines.  However, more importantly:
+ -- It launches powershell.exe to download files from anonymous cloudfront URLs
+ -- It creates and starts new scheduled tasks
+ -- It passes in a url recently registered on GoDaddy as an ominous "bindurl" parameter
+
