@@ -51,3 +51,12 @@ Both those files stand out first by their location on the file system, the temp 
 Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  This file was also only loaded on this single host but in this case it was loaded by many many different processes.  This one probably has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  For the purpose of this particular topic, though, we will move on to the next rundll32.exe in the list.
 
 [[images/rundll-17.png]]
+
+In the portal Process Tree view, we can see the relation between these processes:
+
+[[images/rundll-16.png]]
+
+In this case, msiexec.exe launches a process whose name looks randomly-generated.  That process launches a copy of itself and that process launches a SysWOW64\rundll32.exe and that process launches a system32\rundll32.exe.  At first glance, those filenames sure do look suspicious.  And the parent process binary is flagged by a small number of AV engines as malicious.  Finally, it is always a little suspicious to see 32-bit processes on x64 version of Windows.  However, the parent process appears to be signed by Google, Inc despite its funny filename.  
+
+[[images/rundll-19.png]]
+
