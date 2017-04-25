@@ -1,0 +1,1 @@
+After reviewing the [[Mitre ATT&CK matrix|https://attack.mitre.org]] one day, we decided to research the feasibility of adding stronger detection for rundll32.exe processes.   
