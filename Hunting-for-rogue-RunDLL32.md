@@ -18,12 +18,7 @@ At this point, most of the excluded commandlines eliminated only a few processes
 
 [[images/rundll-6.png]]
 
-The remaining row count (1831) was small enough that Excel could easily handle sorting and searching.  Every data table includes a small button to export the displayed results 
-
-number of rows remaining was 
-
-It became a little bit easier to just export the remaining matches to a CSV file and 
+Here's what the exported rows looked like in Excel:
 
 [[images/rundll-5.png]]
 
-Early in the search, this eliminated lots of processes very quickly.  From 24,047 down to 
