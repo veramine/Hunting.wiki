@@ -25,3 +25,28 @@ Here's what the exported rows looked like in Excel:
 With the Veramine portal open in the browser and the exported rows opened in Excel, the process to eliminate safe command lines in the Excel workbook sped up considerably.  This would have been the quicker way to do it from the start.  After just a few more minutes of selecting and deleting Excel rows, we were left with 31 rows that looked suspicious, most of which were DLLs loaded from user-writable folders.  This is a small enough number to go through every process in more detail:
 
 [[images/rundll-7.png]]
+
+We can start by looking at the rundll32.exe that involves mdi064.dll passing argument fjasdfn:
+
+[[images/rundll-8.png]]
+
+First we look at the process tree to see how it was launched:
+
+[[images/rundll-9.png]]
+
+This particular rundll32.exe was launched by a user with parent process explorer.exe.  The blue [A] next to the process in this case means that the process is currently active at the moment. Just in case it ends up being interesting, we can very ask the sensor to upload a process memory dump to review later. (because, "why not?")
+
+[[images/rundll-10.png]]
+
+[[images/rundll-11.png]]
+
+Next we switch from the process tree to the list of loaded modules and we see 44 image loads that loaded Microsoft Signed files and three image loads of Unsigned binaries (two unique binaries):
+
+[[images/rundll-12.png]]
+
+Both those files stand out first by their location on the file system, the temp folder and the AppData folder.  If we click on the link to the mdi064.dll file, we see that 43 AV engines flag it as suspicious and that it was loaded on only a single host:
+
+[[images/rundll-13.png]]
+
+Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  This file was also only loaded on this single host but in this case it was loaded by many many different processes.  This one probably has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  For the purpose of this particular topic, though, we will move on to the next rundll32.exe in the list.
+
