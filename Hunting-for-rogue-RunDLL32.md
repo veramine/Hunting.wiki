@@ -90,12 +90,10 @@ Each of these individual processes and persistence mechanisms can be dealt with 
 
 [[images/rundll-27.png]]
 
-That first CloudFront DownloadFile was on a host not previously thought to have been infected.  The Powershell DownloadFile tactic uncovered a process tree involved potentially malicious software (28 AV hits) that was signed by a legitimate company:
+That first CloudFront DownloadFile was on a host not previously thought to have been infected.  The Powershell DownloadFile tactic uncovered a process tree involving potentially malicious software (28 AV hits) that was signed by a legitimate company and running as LocalSystem:
 
 [[images/rundll-28.png]]
 
-The best way to use each new discovery is to use it to find more about 
+In a true Hunt operation, we would follow that rabbit trail with the 22 other malicious Powershell processes.  For this hunt operation, we will return to the next rundll32.exe process:
 
-We always want to leverage each new discovery to reveal more 
-
-to  discovering the (apparent) attacker powershell pattern, we can next perform an additional search 
+[[images/rundll-29.png]]
