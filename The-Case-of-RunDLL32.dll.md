@@ -2,5 +2,5 @@ After reviewing the [[Mitre ATT&CK matrix|https://attack.mitre.org]] one day, we
 
 The first step was to login to the Veramine portal for a medium sized customer who had given us permission to "hunt" in their data and search for all processes where the process binary was named rundll32.exe.
 
-[[images/rundll32-1.png]]
+[[images/rundll-1.png]]
 
