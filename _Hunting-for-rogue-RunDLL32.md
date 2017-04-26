@@ -42,29 +42,29 @@ Next we switch from the process tree to the list of loaded modules and we see 44
 
 [[images/rundll-12.png]]
 
-Both those files stand out first by their location on the file system, the temp folder and the AppData folder.  If we click on the link to the mdi064.dll file, we see that 43 AV engines flag it as suspicious and that it was loaded on only a single host:
+Both those unsigned files stand out first because of their location on the file system, the AppData Temp folder and the ProgramData (not Program Files) folder.  If we click on the link to review the mdi064.dll file detail, we see that 43 AV engines flag it as suspicious and that it was loaded on only a single host:
 
 [[images/rundll-13.png]]
 
-Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  This file was also only loaded on this single host but in this case it was loaded by many many different processes.  This one probably has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  
+Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  Goldeneco.dll was similarly loaded on only this single host but in this case it was loaded by many many different processes.  This one probably has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  
 
 The next set of potentially interesting rundll32.exe processes in our list after mdi064.dll are the following eight that seem to be similar to each other:
 
 [[images/rundll-33.png]]
 
-In the portal Process Tree view, we can see the relation between the rundll32.exe's from our search and other suspicious looking processes:
+In the portal Process Tree view, we can see the relation between the rundll32.exe processes from our search results and other suspicious looking processes:
 
 [[images/rundll-16.png]]
 
-In this case, msiexec.exe launches a process whose name looks randomly-generated.  That process launches a copy of itself and that process launches a SysWOW64\rundll32.exe and that process launches a system32\rundll32.exe.  At first glance, those filenames sure do look suspicious.  And the parent process binary is flagged by a small number of AV engines as malicious.  Finally, it is always a little suspicious to see 32-bit processes on x64 version of Windows.  However, the most curious thing about this process tree is that the parent process (xplvaght.exe in this case) appears to be signed by Google, Inc as indicated by its light yellow highlighting in the portal view.
+In this case, msiexec.exe launches a process whose name looks randomly-generated.  That process launches a copy of itself and that child process launches a SysWOW64\rundll32.exe and that SysWOW64 rundll32 process launches a child system32\rundll32.exe process.  At first glance, those filenames sure do look suspicious.  The parent process binary is flagged by a small number of AV engines as malicious but we have found that to not be a super accurate measure of maliciousness.  It is, however, always a little suspicious to see 32-bit processes on x64 version of Windows.  The most curious thing about this entire process tree, though, is that the parent process (xplvaght.exe in this case) appears to be signed by "Google, Inc" as indicated by its light yellow highlighting in the portal view.
 
 [[images/rundll-19.png]]
 
-If we go to VirusTotal for a second opinion, we see fairly low prevalence metrics for a binary that claims to be published by Google.  This file has been uploaded to VirusTotal only once and has only been seen in the last couple weeks despite claiming to be a version of GoogleUpdate.exe from months and months ago:
+If we go to VirusTotal for a second opinion, we see low prevalence metrics for a binary that claims to be published by Google.  This file had been uploaded to VirusTotal only once and only in the last couple weeks despite claiming to be a version of GoogleUpdate.exe from last year:
 
 [[images/rundll-21.png]]
 
-Notice also that the samples uploaded to VirusTotal seem to have similarly random (but different) filenames.  On our customer network, the two rundll32.exe process trees have parent process names programfiles\Drerrertchitopy\xplvaght.exe and programfiles\Serhekreat\xatulole.exe.  VirusTotal reports having seen in the wild filenames aripgharisose\xatulole.exe and Lsitanafach/xatulole.exe. Something seems fishy so despite the Google, Inc legitimate authenticode certificate we look closer at this process and see this image load:
+Notice also that the samples uploaded to VirusTotal seem to have similarly random (but different) filenames.  On our customer network, the two rundll32.exe process trees have parent process names programfiles\Drerrertchitopy\xplvaght.exe and programfiles\Serhekreat\xatulole.exe.  VirusTotal reports having seen in the wild filenames aripgharisose\xatulole.exe and Lsitanafach/xatulole.exe.  These filenames are naggingly suspicious.  Despite the "Google, Inc" legitimate Authenticode certificate, we look closer at the process image loads - particularly this unsigned file that was loaded:
 
 [[images/rundll-34.png]]
 
@@ -74,12 +74,13 @@ A quick look at that goopdate.dll unlocks the mystery:
 
 It seems like the attack goes something like the following:
 
-* Attacker who already has privileged access creates a new randomly-generated Program files directory
-* Attacker places a randomly-named legitimate copy of GoogleUpdate.exe into this directory
-* Attacker places a malicious goopdate.dll into the same directory that executes their intended functionality
-* Attacker triggers the execution of the randomly-named Google Update and it loads goopdate.dll from its directory
+* Attacker with privileged access creates a randomly-generated Program Files subdirectory.
+* Attacker places a randomly-renamed copy of GoogleUpdate.exe into this new directory.
+* Attacker places a malicious binary named goopdate.dll into the same directory that executes their intended functionality.
+* Attacker triggers the execution of the randomly-named Google Update.
+* As part of its normal operation, Google Update loads and executes code within the goopdate.dll loaded from its directory.
 
-This is a nice example of attacker tradecraft where a privilege process can persist and bypass detection tools that evaluate the trustworthiness of a process by its process binary digital signature.  We can use the Veramine portal to pivot on this technique and find other instances of similar tradecraft.
+This is a nice example of attacker tradecraft where a privilege process can persist and bypass detection tools that evaluate a process's trustworthiness based on its process binary digital signature.  We can use the Veramine portal to pivot on this technique and find other instances of similar tradecraft.  For the purpose of this blog post, we instead move on to the next entry in our rundll32.exe search results.
 
 We are now halfway through the original list of 31 suspicious rundll32.exe commandlines.  Next up are these two:
 
@@ -89,32 +90,34 @@ The process tree for that first rundll32.exe seems suspicious from top-to-bottom
 
 [[images/rundll-25.png]]
 
-* UvConverter.exe (PID 1440) is running as a service, as LocalSystem, from AppData, and is detected by 40 AV engines
-* upd.exe (PID 7336) was only seen once across all hosts, is not signed, and is detected by 34 AV engines
-* D_Box.exe (PID 1164) is running from Temp folder, was seen only on this one host, and is detected by 21 AV engines
+* UvConverter.exe (PID 1440) is running as a service, as LocalSystem, from AppData, and is detected by 40 AV engines.
+* upd.exe (PID 7336) was only seen once across all hosts, is not signed, and is detected by 34 AV engines.
+* D_Box.exe (PID 1164) is running from Temp folder, was seen only on this one host, and is detected by 21 AV engines.
 * The MIO.dll loaded by rundll32 (PID 3628) has been loaded twice - once from AppData\Local\Temp\hpFEA8.tmp and a second time from C:\Windows\Temp\winsap_update.  It is detected as malicious by six AV engines.  However, more importantly:
- 1. It launches powershell.exe to download files from anonymous cloudfront URLs
- 2. It creates and starts new scheduled tasks
- 3. It passes in a url recently registered on GoDaddy as an ominous sounding "bindurl" parameter
 
-Each of these individual processes and persistence mechanisms can be dealt with and remediated individually.  However, these discoveries also reveal attacker tactics.  We can use this single discovery to find more instances of similar attacker activity.  In this particular case, a command line search for "client.DownloadFile" revealed 23 additional likely-malicious Powershell processes not previously triaged:
+ 1. It launches powershell.exe to download files from anonymous cloudfront URLs
+ 2. It creates and starts new scheduled task(s)
+ 3. It passes in an url whose domain name was registered on GoDaddy last month
+ 4. That URL includes an ominous-sounding "bindurl" parameter (although that may only sound ominous to hackers who bind shells to ports)
+
+Each of these individual processes and persistence mechanisms can certainly be dealt with and remediated individually.  The Veramine portal includes quarantine and block functionality to make this easy, and to alert on instances where attackers run the exact same tool after it has been blocked.  However, the higher goal of this hunt exercise is to discover attacker tactics so we can detect them when they come back with tools having different hashes.  We want to use each single discovery to find more instances of similar attacker activity and fingerprint their operation to spot it again in the future.  In this particular case, the use of cloudfront is interesting and the unobfuscated Powershell client.Download usage is interesting.  When we perform a new quick command line search for "client.DownloadFile", we find 23 additional likely-malicious Powershell processes not previously triaged and zero legitimate usage of this function by our authorized users:
 
 [[images/rundll-27.png]]
 
-That first CloudFront DownloadFile was on a host not previously thought to have been infected.  The Powershell DownloadFile tactic uncovered a process tree involving potentially malicious software (28 AV hits) that was signed by a legitimate company and running as LocalSystem:
+That first CloudFront DownloadFile was on a host not previously thought to have been infected so this ended up being a nice way to pivot on an attacker artifact to find an additional foothold.  The Powershell DownloadFile tactic subsequently uncovered a process tree involving a new potentially malicious binary (28 AV hits) that was signed by a legitimate company and running as LocalSystem:
 
 [[images/rundll-28.png]]
 
-In a true Hunt operation, we would follow that rabbit trail with the 22 other malicious Powershell processes.  For this hunt operation, we will return to the next rundll32.exe process:
+In a true Hunt operation, we would continue to follow that rabbit trail with each of those 22 other malicious Powershell processes.  For the purpose of this blog post, we return to our rundll32.exe search results to get through the full list:
 
 [[images/rundll-29.png]]
 
-In following the same pattern as before, we find that the WinSAP.dll is likely malicious (9/62 VT) but more importantly we find several other new binaries associated with this attacker set that we didn't know about before:
+We followed the same pattern as before to find that WinSAP.dll is likely malicious (9/62 VT).  More importantly, that discovery led us to find several other new binaries associated with this attacker set that we didn't know about before:
 
 [[images/rundll-31.png]]
 
-Both the SSS.dll and the Berserker.dll end up being malicious and we use the CPK.exe association to reveal yet another malicious process tree:
+Both the SSS.dll and the Berserker.dll ended up being malicious.  And we were able to pivot on the CPK.exe association to reveal yet another malicious process tree:
 
 [[images/rundll-32.png]]
 
-The remaining rundll32.dll in the suspicious list ended up being mostly adware but the same pattern used earlier was effective in discovering other similar pieces of software on the network that were not explicitly launched by rundll32.exe.  This hunt exercise was fruitful and will result in new heuristic and machine learning algorithms for the Veramine detection engine.
+The remaining rundll32.exe processes from our original search ended up being mostly adware.  The same pattern used earlier was effective in discovering other similar pieces of software on the network that were not explicitly launched by rundll32.exe.  This hunt exercise was fruitful and provided the input we needed to build a new heuristic for our rundll32.exe detection algorithm and to to modify the feature engineering for our machine learning algorithms for the Veramine detection engine.
