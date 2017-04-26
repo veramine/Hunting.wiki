@@ -4,15 +4,15 @@ After reviewing Veramine's detection gaps in the [[Mitre ATT&CK matrix|https://a
 
 [[images/rundll-2.png]]
 
-24,047 processes is too many to review by hand even for a very dedicated analyst.  However, its clear from paging through a few hundred search results that many processes have the same command line.  So the next step is to review one process for each unique command line and decide if that particular command line is safe enough to ignore.  One criteria to use for this kind of trust decision is whether all loaded images are either Microsoft-signed DLL or binaries signed by a trusted publisher.  The first few processes loaded only Microsoft-signed binaries so we began filtering out unique command lines using the search GUI:
+24,047 processes is too many to review by hand even for a very dedicated analyst.  However, we can tell from paging through a few hundred search results that many processes have the same command line.  This set of 24,047 processes may have only a few hundred unique command lines.  So the next step is to review a single process for each unique command line and decide if that particular command line is safe enough to ignore.  One criteria to use for this kind of trust decision is whether all loaded images are either Microsoft-signed DLL or binaries signed by a trusted publisher.  The first few processes loaded only Microsoft-signed binaries so we began filtering out unique command lines using the search GUI:
 
 [[images/rundll-3.png]]
 
-This eliminated significant numbers of processes very quickly.  The first excluded command line dropped the search results from 24047 down to 23020.  The next filtered command line dropped total matches to 20863.  And then down to 19923, then 17121, and so on.  After reviewing and filtering out just 18 unique command lines, the total match count was below 10,000.  After reviewing 45 unique processes, the number of matches was down to a manageable 1831:
+This eliminated significant numbers of processes very quickly.  The first excluded command line dropped the search matches from 24,047 down to 23,020.  The next filtered command line dropped total matches to 20,863.  And then down to 19,923, then 17,121, and so on.  After reviewing and filtering out just 18 unique command lines, the total match count was below 10,000.  After reviewing 45 unique processes, the number of matches was down to a manageable 1,831:
 
 [[images/rundll-4.png]]
 
-At this point, most of the excluded commandlines eliminated only a few processes at a time.  The Veramine search interface also started to become a little bit unwieldy with so many excluded criteria.  After getting down under 1000 matches, we decided to review the remaining matches in Excel.  Every data table on the Veramine portal includes a small button to export the displayed results making it very easy to switch between analysis tools:
+At this point, most of the excluded commandlines eliminated only a few processes at a time and it started to feel like too much hassle to use the Veramine search interface with so many excluded criteria.  After getting down under 1000 matches, we decided to review the remaining matches using Excel.  Every data table on the Veramine portal includes a small button to export the displayed results making it very easy to switch between analysis tools:
 
 [[images/rundll-6.png]]
 
@@ -20,19 +20,19 @@ Here's what the exported rows looked like in Excel:
 
 [[images/rundll-5.png]]
 
-With the Veramine portal open in the browser and the exported rows opened in Excel, the process to eliminate safe command lines in the Excel workbook sped up considerably.  This would have been the quicker way to do it from the start.  After just a few more minutes of selecting and deleting Excel rows, we were left with 31 rows that looked suspicious, most of which were DLLs loaded from user-writable folders.  This is a small enough number to go through every process in more detail:
+With the Veramine portal open in the browser and the exported rows opened in Excel, the command line elimination sped up considerably. This may have been the best way to do it from the start.  After just a few more minutes of selecting and deleting Excel rows, we were left with 31 rows that looked suspicious, most of which were DLLs loaded from user-writable folders.  31 is a small enough number to go through every process in more detail:
 
 [[images/rundll-7.png]]
 
-We can start by looking at the rundll32.exe that involves mdi064.dll passing argument fjasdfn:
+As you can see from the screenshot, the first process command line was a rundll32.exe involving mdi064.dll passing argument fjasdfn:
 
 [[images/rundll-8.png]]
 
-First we look at the process tree to see how it was launched:
+Our analysis starts by looking at the process tree to see how it was launched:
 
 [[images/rundll-9.png]]
 
-This particular rundll32.exe was launched by a user with parent process explorer.exe.  The blue [A] next to the process in this case means that the process is currently active at the moment. Just in case it ends up being interesting, we can very easily ask the sensor to upload a process memory dump to review later. (because, "why not?")
+This particular rundll32.exe was launched by explorer.exe.  The blue [A] next to the process in this case means that the process is currently active at the moment. Just in case it ends up being interesting, we can very easily ask the sensor to upload a process memory dump to review later. (because, "why not?")
 
 [[images/rundll-10.png]]
 
