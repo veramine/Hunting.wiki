@@ -32,7 +32,7 @@ Our analysis starts by looking at the process tree to see how it was launched:
 
 [[images/rundll-9.png]]
 
-This particular rundll32.exe was launched by explorer.exe.  The blue [A] next to the process in this case means that the process is currently active at the moment. Just in case it ends up being interesting, we can very easily ask the sensor to upload a process memory dump to review later. (because, "why not?")
+This particular rundll32.exe was launched by explorer.exe.  The blue [A] next to the process in this case means that the process is currently running at this moment. Just in case it ends up being interesting, we can very easily ask the sensor to upload a process memory dump to review with [[volatility|https://github.com/volatilityfoundation/volatility]] or another memory analysis tool later. (because, "why not?")
 
 [[images/rundll-10.png]]
 
