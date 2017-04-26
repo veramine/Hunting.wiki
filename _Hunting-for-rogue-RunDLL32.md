@@ -46,7 +46,7 @@ Both those unsigned files stand out first because of their location on the file 
 
 [[images/rundll-13.png]]
 
-Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  Goldeneco.dll was similarly loaded on only this single host but in this case it was loaded by many many different processes.  This one probably has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  
+Goldeneco.dll looks similarly suspicious with 46 AV engines flagging it as suspicious.  Goldeneco.dll was similarly loaded on only this single host but in this case it was loaded by many many different processes.  This one has probably established some sort of persistence whereby Windows is instructed to load it into many different processes.  The next step to investigate this situation would be to quarantine this particular host and download both goldeneco.dll and mdi064.dll to build a yara expression suitable for finding similar files across all hosts.  
 
 The next set of potentially interesting rundll32.exe processes in our list after mdi064.dll are the following eight that seem to be similar to each other:
 
