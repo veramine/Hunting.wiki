@@ -64,7 +64,7 @@ A quick look at that goopdate.dll unlocks the mystery:
 
 [[images/rundll-35.png]]
 
-It seems like the attack goes something like the following:
+The attack probably proceeded as follows:
 
 * Attacker with privileged access creates a randomly-generated Program Files subdirectory.
 * Attacker places a randomly-renamed copy of GoogleUpdate.exe into this new directory.
