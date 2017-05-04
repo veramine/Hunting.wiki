@@ -118,4 +118,4 @@ The Veramine platform's ability to retain, correlate, and search over a vast qua
 
 - [[Jonathan Ness|https://twitter.com/jness]]
 
-*Note*: Thanks to Bruce Dang, Michal Chmielewski, Sergiusz Fonrobert, Kyle Hanslovan, and Jerry Bryant for reviewing drafts of this post.
+**Note**: Thanks to [[Bruce Dang|https://twitter.com/brucedang]], Michal Chmielewski, Sergiusz Fonrobert, [[Kyle Hanslovan|https://twitter.com/kylehanslovan]], and [[Jerry Bryant|https://twitter.com/jnabryant]] for reviewing drafts of this post.
