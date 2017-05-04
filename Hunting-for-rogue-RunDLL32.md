@@ -8,11 +8,7 @@ After reviewing Veramine's detection gaps in the [[Mitre ATT&CK matrix|https://a
 
 [[images/rundll-3.png]]
 
-This eliminated significant numbers of processes very quickly.  The first excluded command line dropped the search matches from 24,047 down to 23,020.  The next filtered command line dropped total matches to 20,863.  And then down to 19,923, then 17,121, and so on.  After reviewing and filtering out just 18 unique command lines, the total match count was below 10,000.  After reviewing 45 unique processes, the number of matches was down to a manageable 1,831:
-
-[[images/rundll-4.png]]
-
-At this point, most of the excluded commandlines eliminated only a few processes at a time and it started to feel like too much hassle to use the Veramine search interface with so many excluded criteria.  After getting down under 1000 matches, we decided to review the remaining matches using Excel.  Every data table on the Veramine portal includes a small button to export the displayed results making it very easy to switch between analysis tools:
+This eliminated significant numbers of processes very quickly.  The first excluded command line dropped the search matches from 24,047 down to 23,020.  The next filtered command line dropped total matches to 20,863.  And then down to 19,923, then 17,121, and so on.  After reviewing and filtering out just 18 unique command lines, the total match count was below 10,000 making it suitable for further review in Excel. Every data table on the Veramine portal includes a small button to export the displayed results making it very easy to switch between analysis tools:
 
 [[images/rundll-6.png]]
 
@@ -20,7 +16,7 @@ Here's what the exported rows looked like in Excel:
 
 [[images/rundll-5.png]]
 
-With the Veramine portal open in the browser and the exported rows opened in Excel, the command line elimination sped up considerably. This may have been the best way to do it from the start.  After just a few more minutes of selecting and deleting Excel rows, we were left with 31 rows that looked suspicious, most of which were DLLs loaded from user-writable folders.  31 is a small enough number to go through every process in more detail:
+With the Veramine portal open in the browser and the exported rows opened in Excel, it was very easy to quickly eliminate probably-safe command lines.  After just a few more minutes of selecting and deleting Excel rows, we were left with 31 rows that looked suspicious, most of which were DLLs loaded from user-writable folders.  31 is a small enough number to go through every process in more detail:
 
 [[images/rundll-7.png]]
 
