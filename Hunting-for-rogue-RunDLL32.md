@@ -4,7 +4,7 @@ After reviewing Veramine's detection gaps in the [[Mitre ATT&CK matrix|https://a
 
 [[images/rundll-2.png]]
 
-24,047 processes is too many to review by hand even for a very dedicated analyst.  However, we can tell from paging through a few hundred search results that many processes have the same command line.  This set of 24,047 processes may have only a few hundred unique command lines.  So the next step is to review a single process for each unique command line and decide if that particular command line is safe enough to ignore.  One criteria to use for this kind of trust decision is whether all loaded images are either Microsoft-signed DLLs or binaries signed by a trusted publisher.  The first few processes loaded only Microsoft-signed binaries so we began filtering out unique command lines using the search GUI:
+In a few hundred milliseconds, this search returned 24,047 processes - too many to review by hand even for a very dedicated analyst!  However, we can tell from paging through a few hundred search results that many processes have the same command line.  This set of 24,047 processes may have only a few hundred unique command lines.  So the next step is to review a single process for each unique command line and decide if that particular command line is safe enough to ignore.  One criteria to use for this kind of trust decision is whether all loaded images are either Microsoft-signed DLLs or binaries signed by a trusted publisher.  The first few processes loaded only Microsoft-signed binaries so we began filtering out unique command lines using the search GUI:
 
 [[images/rundll-3.png]]
 
