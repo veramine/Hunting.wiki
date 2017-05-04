@@ -12,10 +12,6 @@ This eliminated significant numbers of processes very quickly.  The first exclud
 
 [[images/rundll-6.png]]
 
-Here's what the exported rows looked like in Excel:
-
-[[images/rundll-5.png]]
-
 With the Veramine portal open in the browser and the exported rows opened in Excel, it was very easy to quickly eliminate probably-safe command lines.  After just a few more minutes of selecting and deleting Excel rows, we were left with 31 rows that looked suspicious, most of which were DLLs loaded from user-writable folders.  31 is a small enough number to go through every process in more detail:
 
 [[images/rundll-7.png]]
