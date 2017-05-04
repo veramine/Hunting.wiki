@@ -112,4 +112,10 @@ Both the SSS.dll and the Berserker.dll ended up being malicious.  And we were ab
 
 [[images/rundll-32.png]]
 
-The remaining rundll32.exe processes from our original search ended up being mostly adware.  The same pattern used earlier was effective in discovering other similar pieces of software on the network that were not explicitly launched by rundll32.exe.  This hunt exercise was fruitful and provided the input we needed to build a new heuristic for our rundll32.exe detection algorithm and to to modify the feature engineering for our machine learning algorithms for the Veramine detection engine.
+The remaining rundll32.exe processes from our original search ended up being mostly adware.  The same pattern used earlier was effective in discovering other similar pieces of software on the network that were not explicitly launched by rundll32.exe.  This hunt exercise was fruitful and provided the input we needed to build a [[new heuristic for our rundll32.exe detection algorithm|https://github.com/veramine/Detections/wiki/Rundll32]] documented at https://github.com/veramine/Detections/wiki/Rundll32.  These notes will also be used by our machine learning expert to consider in our ML feature engineering the best way to highlight this type of attack activity using the Veramine ML Detection Pipeline.
+
+The Veramine platform's ability to retain, correlate, and search over a vast quantity of host-based security-relevant data allows analysts to efficiently hunt limited only by the imagination.  The hunt process can go from idea to every instance of a matching process in just a few seconds.  Every match is correlated and presented for deep analysis exactly as an analyst would.  We encourage you to try out the Veramine platform in your environment risk-free and free of charge for fewer than fifty hosts.  The platform currently supports all Microsoft-supported Windows client and server SKUs.  Our server-side infrastructure can be easily self-hosted on premises or hosted by us in the Veramine cloud.  Please reach out to us with any questions at contact@veramine.com.
+
+- [[Jonathan Ness|https://twitter.com/jness]]
+
+*Note*: Thanks to Bruce Dang, Michal Chmielewski, Sergiusz Fonrobert, Kyle Hanslovan, and Jerry Bryant for reviewing drafts of this post.
