@@ -116,6 +116,6 @@ The remaining rundll32.exe processes from our original search ended up being mos
 
 The Veramine platform's ability to retain, correlate, and search over a vast quantity of host-based security-relevant data allows hunt operations to be limited only by the analyst's imagination.  The hunt process can go from idea to every instance of a matching process in just a few seconds.  Every match is correlated, enhanced, and presented for deeper analysis with all context preserved and presented exactly as needed.  We encourage you to try out the Veramine platform in your environment for free connected to the Veramine cloud instance.  The platform currently supports all Microsoft-supported Windows client and server SKUs (Windows 7->Windows Server 2016).  If you'd rather self-host the Veramine server-side infrastructure, we can set up a test and evaluation instance in your data center in ten minutes given scp and ssh access to a single linux server you provide.  Please reach out to us for a trial or with any questions at contact@veramine.com.
 
-- [[Jonathan Ness|https://twitter.com/jness]]
+- [[The Veramine Team|https://veramine.com#team]]
 
-**Note**: Thanks to [[Bruce Dang|https://twitter.com/brucedang]], Michal Chmielewski, Sergiusz Fonrobert, [[Kyle Hanslovan|https://twitter.com/kylehanslovan]], and [[Jerry Bryant|https://twitter.com/jnabryant]] for reviewing drafts of this post.
+**Note**: Thanks to [[Kyle Hanslovan|https://twitter.com/kylehanslovan]] and [[Jerry Bryant|https://twitter.com/jnabryant]] for reviewing drafts of this post.
